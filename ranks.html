@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BananaSMP | Ranks</title>
+    
+    <link rel="icon" type="image/png" href="monkey-icon.png">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Custom BananaSMP Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e4be57;
+            border-radius: 6px;
+            border: 3px solid #121212;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3e635;
+        }
+
+        /* Firefox Support */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #e4be57 #121212;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+        }
+
+        body {
+            background-color: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            font-size: 110%;
+        }
+
+        /* Background Video Styling */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        /* Main Content Wrapper */
+        .hero-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Top Bar Container for Navbar & Back Button */
+        .top-navigation {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 45px;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e4be57;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .navbar a:hover::after, .navbar a.active::after {
+            width: 100%;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: #e4be57;
+        }
+
+        /* Back Button Styling */
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .back-btn:hover {
+            background-color: #e4be57;
+            color: #121212;
+            border-color: #e4be57;
+            transform: translateY(-2px);
+        }
+
+        .back-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Main Header Layout */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 55px;
+        }
+
+        .header-box {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            width: 310px;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .header-box:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .header-box:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .left-box { justify-content: flex-start; }
+        .right-box { justify-content: flex-end; }
+
+        .icon-circle {
+            width: 55px;
+            height: 55px;
+            background-color: #bd9543;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .header-box:hover .icon-circle {
+            transform: rotate(15deg);
+            background-color: #e4be57;
+        }
+
+        .box-text {
+            margin: 0 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .box-text h3 {
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .box-text p {
+            color: #e4be57;
+            font-size: 1.05rem;
+            margin-top: 4px;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .text-right { text-align: right; }
+
+        .logo-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-logo {
+            max-width: 280px;
+            height: auto;
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.5));
+            animation: float 4s ease-in-out infinite;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .logo-container a:hover .main-logo {
+            filter: drop-shadow(0px 8px 20px rgba(228, 190, 87, 0.4));
+        }
+
+        /* Title Style */
+        .section-title {
+            font-size: 1.8rem; 
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-top: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Ranks Grid Layout */
+        .ranks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 40px;
+            margin-top: 10px;
+        }
+
+        /* Upgraded Rank Boxes Styling Only */
+        .rank-card {
+            background: linear-gradient(155deg, rgba(32, 32, 32, 0.9), rgba(16, 16, 16, 0.86));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .rank-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #bd9543, #e4be57);
+            opacity: 0.55;
+            transition: opacity 0.3s ease, height 0.3s ease;
+        }
+
+        .full-width-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(145deg, rgba(44, 37, 18, 0.92), rgba(20, 18, 12, 0.9));
+            border-color: rgba(228, 190, 87, 0.28);
+        }
+
+        .full-width-card::before {
+            background: linear-gradient(90deg, #e4be57, #a3e635, #e4be57);
+            opacity: 0.9;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(228, 190, 87, 0.75);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 22px rgba(228, 190, 87, 0.18);
+        }
+
+        .rank-card:hover::before {
+            opacity: 1;
+            height: 4px;
+        }
+
+        .rank-img-box {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(12, 12, 12, 0.75));
+            border-radius: 12px;
+            padding: 15px;
+            width: 132px;
+            height: 132px;
+            text-align: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(228, 190, 87, 0.16);
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .rank-card:hover .rank-img-box {
+            border-color: rgba(228, 190, 87, 0.5);
+            box-shadow: inset 0 0 16px rgba(228, 190, 87, 0.12);
+        }
+
+        .rank-avatar {
+            max-height: 92px;
+            object-fit: contain;
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .rank-card:hover .rank-avatar {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .rank-prefix-inline {
+            height: 22px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+            mix-blend-mode: screen; 
+            filter: brightness(1.2); 
+        }
+
+        .rank-info {
+            flex: 1;
+        }
+
+        .rank-info h2 {
+            font-size: 1.75rem;
+            color: #e4be57;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .full-width-card .rank-info h2 {
+            color: #fff2b2;
+        }
+
+        .perks-list {
+            list-style: none;
+        }
+
+        .perks-list li {
+            font-size: 0.95rem;
+            color: #d4d4d8;
+            font-weight: 400; 
+            margin-bottom: 7px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .perks-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .rank-card:hover .perks-list li {
+            color: #f4f4f5;
+        }
+
+        .perks-list li .bullet {
+            color: #e4be57;
+            font-size: 0.85rem;
+        }
+
+        /* Footer Styling */
+        .site-footer {
+            width: 100%;
+            background-color: #121212;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px 25px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            color: #d4d4d8;
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .footer-disclaimer {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .social-youtube {
+            background-color: #f41c49;
+            box-shadow: 0 2.5px 0 #9e102e;
+        }
+
+        .social-instagram {
+            background-color: #f26815;
+            box-shadow: 0 2.5px 0 #9c3f08;
+        }
+
+        .social-tiktok {
+            background-color: #26a7df;
+            box-shadow: 0 2.5px 0 #15698f;
+        }
+
+        .social-discord {
+            background-color: #5865f2;
+            box-shadow: 0 2.5px 0 #3741a8;
+        }
+
+        /* Copy Popup Notification Styling */
+        .copy-popup {
+            position: fixed;
+            bottom: 25px;
+            right: -350px;
+            background-color: #a3e635;
+            color: #14532d;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 9999;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-popup.show {
+            right: 25px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .ranks-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .top-navigation {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted playsinline class="video-background">
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
+
+    <div class="hero-wrapper">
+        
+        <div class="top-navigation">
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="rules.html">Rules</a>
+                <a href="staff.html">Staff</a>
+                <a href="yt-apps.html">Yt Applications</a>
+            </nav>
+            
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <header class="main-header">
+            <div class="header-box left-box" onclick="copyIP()">
+                <div class="icon-circle"><i class="fas fa-play"></i></div>
+                <div class="box-text">
+                    <h3>BANANASMPPAK.MCSH.GG</h3>
+                    <p id="ip-text">Copy IP</p>
+                </div>
+            </div>
+
+            <div class="logo-container">
+                <a href="index.html"><img src="logo.png" alt="Banana SMP Logo" class="main-logo"></a>
+            </div>
+
+            <div class="header-box right-box" onclick="window.open('https://discord.gg/KfQNBKbFnW', '_blank');">
+                <div class="box-text text-right">
+                    <h3>DISCORD SERVER</h3>
+                    <p>Join Now</p>
+                </div>
+                <div class="icon-circle"><i class="fab fa-discord"></i></div>
+            </div>
+        </header>
+
+        <h2 class="section-title">Server Ranks</h2>
+
+        <section class="ranks-grid">
+            
+            <div class="rank-card">
+                <div class="rank-img-box">
+                    <img src="knight.png" alt="Knight" class="rank-avatar">
+                </div>
+                <div class="rank-info">
+                    <h2>Knight</h2>
+                    <ul class="perks-list">
+                        <li><span class="bullet">●</span> <img src="knight-prefix.png" alt="Knight Prefix" class="rank-prefix-inline"></li>
+                        <li><span class="bullet">●</span> 1000 Mobgems</li>
+                        <li><span class="bullet">●</span> Knight Kit</li>
+                        <li><span class="bullet">●</span> Create up to 5 Auction House listing</li>
+                        <li><span class="bullet">●</span> Create up to 2 Homes</li>
+                        <li><span class="bullet">●</span> Access to Aqua Chat Color</li>
+                        <li><span class="bullet">●</span> 6 View Distance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rank-card">
+                <div class="rank-img-box">
+                    <img src="noble.png" alt="Noble" class="rank-avatar">
+                </div>
+                <div class="rank-info">
+                    <h2>Noble</h2>
+                    <ul class="perks-list">
+                        <li><span class="bullet">●</span> <img src="noble-prefix.png" alt="Noble Prefix" class="rank-prefix-inline"></li>
+                        <li><span class="bullet">●</span> 1500 Mobgems</li>
+                        <li><span class="bullet">●</span> Noble Kit</li>
+                        <li><span class="bullet">●</span> Create up to 10 Auction House listing</li>
+                        <li><span class="bullet">●</span> Create up to 3 Homes</li>
+                        <li><span class="bullet">●</span> Access to Yellow Chat Color</li>
+                        <li><span class="bullet">●</span> 8 View Distance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rank-card">
+                <div class="rank-img-box">
+                    <img src="lord.png" alt="Lord" class="rank-avatar">
+                </div>
+                <div class="rank-info">
+                    <h2>Lord</h2>
+                    <ul class="perks-list">
+                        <li><span class="bullet">●</span> <img src="lord-prefix.png" alt="Lord Prefix" class="rank-prefix-inline"></li>
+                        <li><span class="bullet">●</span> 2000 Mobgems</li>
+                        <li><span class="bullet">●</span> Lord Kit</li>
+                        <li><span class="bullet">●</span> Create up to 15 Auction House listing</li>
+                        <li><span class="bullet">●</span> Create up to 5 Homes</li>
+                        <li><span class="bullet">●</span> Access to Magenta Chat Color</li>
+                        <li><span class="bullet">●</span> 10 View Distance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rank-card">
+                <div class="rank-img-box">
+                    <img src="king.png" alt="King" class="rank-avatar">
+                </div>
+                <div class="rank-info">
+                    <h2>King</h2>
+                    <ul class="perks-list">
+                        <li><span class="bullet">●</span> <img src="king-prefix.png" alt="King Prefix" class="rank-prefix-inline"></li>
+                        <li><span class="bullet">●</span> 5000 Mobgems</li>
+                        <li><span class="bullet">●</span> King Kit</li>
+                        <li><span class="bullet">●</span> Create up to 20 Auction House listing</li>
+                        <li><span class="bullet">●</span> Create up to 6 Homes</li>
+                        <li><span class="bullet">●</span> Access to Red Chat Color</li>
+                        <li><span class="bullet">●</span> 12 View Distance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rank-card full-width-card">
+                <div class="rank-img-box">
+                    <img src="banana+.png" alt="Banana+" class="rank-avatar">
+                </div>
+                <div class="rank-info">
+                    <h2>Banana+</h2>
+                    <ul class="perks-list">
+                        <li><span class="bullet">●</span> <img src="banana+-perfix.png" alt="Banana+ Prefix" class="rank-prefix-inline"></li>
+                        <li><span class="bullet">●</span> 10000 Mobgems</li>
+                        <li><span class="bullet">●</span> Banana+ Kit</li>
+                        <li><span class="bullet">●</span> Create up to 50 Auction House listing</li>
+                        <li><span class="bullet">●</span> Create up to 20 Homes</li>
+                        <li><span class="bullet">●</span> Access to Yellow Chat Color</li>
+                        <li><span class="bullet">●</span> 14 View Distance</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div>
+                <p class="footer-copyright">BananaSMP All Rights Reserved.</p>
+                <p class="footer-disclaimer">We are not affiliated with Mojang, Minecraft or Microsoft.</p>
+            </div>
+
+            <div class="footer-socials" aria-label="Social media links">
+                <a href="https://www.youtube.com/@cyberxwarriorx" target="_blank" rel="noopener noreferrer" class="social-btn social-youtube" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/cyber._.warrior64" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@cyber._.warrior64" target="_blank" rel="noopener noreferrer" class="social-btn social-tiktok" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://discord.gg/KfQNBKbFnW" target="_blank" rel="noopener noreferrer" class="social-btn social-discord" aria-label="Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="copy-toast" class="copy-popup">
+        <i class="fas fa-check-circle"></i> Server IP copied to clipboard!
+    </div>
+
+    <script>
+        function copyIP() {
+            const ip = "bananasmppak.mcsh.gg".toLowerCase();
+            navigator.clipboard.writeText(ip).then(() => {
+                const ipText = document.getElementById("ip-text");
+                ipText.innerText = "Copied!";
+                ipText.style.color = "#a3e635"; 
+                
+                const popup = document.getElementById("copy-toast");
+                popup.classList.add("show");
+                
+                setTimeout(() => {
+                    popup.classList.remove("show");
+                    ipText.innerText = "Copy IP";
+                    ipText.style.color = "#e4be57";
+                }, 3000);
+            }).catch(err => {
+                console.error("IP copy error: ", err);
+            });
+        }
+    </script>
+
+</body>
+</html>
