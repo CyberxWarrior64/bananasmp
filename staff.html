@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BananaSMP | Staff</title>
+    
+    <link rel="icon" type="image/png" href="monkey-icon.png">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Custom BananaSMP Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e4be57;
+            border-radius: 6px;
+            border: 3px solid #121212;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3e635;
+        }
+
+        /* Firefox Support */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #e4be57 #121212;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #121212;
+            color: #fff;
+            overflow-x: hidden;
+            font-size: 110%;
+        }
+
+        /* Background Video Styling */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        /* Main Content Wrapper */
+        .hero-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Top Bar Container for Navbar & Back Button */
+        .top-navigation {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 45px;
+            gap: 15px;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e4be57;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .navbar a:hover::after, .navbar a.active::after {
+            width: 100%;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: #e4be57;
+        }
+
+        /* Back Button Styling */
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 9px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .back-btn:hover {
+            background-color: #e4be57;
+            color: #121212;
+            border-color: #e4be57;
+            transform: translateY(-2px);
+        }
+
+        .back-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Main Header Layout */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 55px;
+            gap: 15px;
+        }
+
+        .header-box {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            width: 310px;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .header-box:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .header-box:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .left-box { justify-content: flex-start; }
+        .right-box { justify-content: flex-end; }
+
+        .icon-circle {
+            width: 55px;
+            height: 55px;
+            background-color: #bd9543;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .header-box:hover .icon-circle {
+            transform: rotate(15deg);
+            background-color: #e4be57;
+        }
+
+        .box-text {
+            margin: 0 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            min-width: 0;
+        }
+
+        .box-text h3 {
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            word-break: break-word;
+        }
+
+        .box-text p {
+            color: #e4be57;
+            font-size: 1.05rem;
+            margin-top: 4px;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .text-right { text-align: right; }
+
+        .logo-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-logo {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.5));
+            animation: float 4s ease-in-out infinite;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .logo-container a:hover .main-logo {
+            filter: drop-shadow(0px 8px 20px rgba(228, 190, 87, 0.4));
+        }
+
+        /* Title Style */
+        .section-title {
+            font-size: 2.2rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-top: 10px;
+            margin-bottom: 35px;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Centered Staff Main Area Container */
+        .staff-container-wrap {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        /* Responsive Grid for Staff cards */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Staff Card Styling */
+        .staff-card {
+            background: linear-gradient(155deg, rgba(32, 32, 32, 0.92), rgba(16, 16, 16, 0.88));
+            border: 1px solid rgba(228, 190, 87, 0.18);
+            border-radius: 18px;
+            padding: 28px 24px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #bd9543, #e4be57, #a3e635);
+            opacity: 0.75;
+            transition: opacity 0.3s ease, height 0.3s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(228, 190, 87, 0.75);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75), 0 0 22px rgba(228, 190, 87, 0.18);
+        }
+
+        .staff-card:hover::before {
+            opacity: 1;
+            height: 4px;
+        }
+
+        /* Container for Skin Visibility */
+        .staff-img-container {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(14, 14, 14, 0.65));
+            border-radius: 14px;
+            padding: 16px;
+            width: 100%;
+            height: 185px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(228, 190, 87, 0.22);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .staff-card:hover .staff-img-container {
+            border-color: rgba(228, 190, 87, 0.55);
+            box-shadow: inset 0 0 18px rgba(228, 190, 87, 0.12);
+        }
+
+        .staff-avatar {
+            max-height: 145px;
+            max-width: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0px 6px 10px rgba(0,0,0,0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .staff-card:hover .staff-avatar {
+            transform: scale(1.08);
+        }
+
+        .staff-name {
+            font-size: 1.45rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            word-break: break-word;
+        }
+
+        .staff-role {
+            font-size: 0.85rem;
+            color: #e4be57;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, rgba(228, 190, 87, 0.18), rgba(189, 149, 67, 0.1));
+            border: 1px solid rgba(228, 190, 87, 0.35);
+            padding: 5px 16px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Group wrapper for multiple buttons */
+        .card-buttons-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* General Action Button Styles */
+        .staff-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #e4be57, #cfa33c);
+            color: #121212;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(228, 190, 87, 0.25);
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .staff-btn:hover {
+            background: linear-gradient(135deg, #bd9543, #9e792d);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(228, 190, 87, 0.35);
+        }
+
+        .staff-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Darker Accent variant for Apply Button */
+        .staff-btn.btn-secondary {
+            background: rgba(255, 255, 255, 0.07);
+            color: #f4f4f5;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .staff-btn.btn-secondary:hover {
+            background: #e4be57;
+            color: #121212;
+            border-color: #e4be57;
+            box-shadow: 0 6px 16px rgba(228, 190, 87, 0.3);
+        }
+
+        /* Footer Styling */
+        .site-footer {
+            width: 100%;
+            background-color: #121212;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px 25px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            color: #d4d4d8;
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .footer-disclaimer {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .social-youtube {
+            background-color: #f41c49;
+            box-shadow: 0 2.5px 0 #9e102e;
+        }
+
+        .social-instagram {
+            background-color: #f26815;
+            box-shadow: 0 2.5px 0 #9c3f08;
+        }
+
+        .social-tiktok {
+            background-color: #26a7df;
+            box-shadow: 0 2.5px 0 #15698f;
+        }
+
+        .social-discord {
+            background-color: #5865f2;
+            box-shadow: 0 2.5px 0 #3741a8;
+        }
+
+        /* Copy Popup Notification Styling */
+        .copy-popup {
+            position: fixed;
+            bottom: 25px;
+            right: -350px;
+            background-color: #a3e635;
+            color: #14532d;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 9999;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-popup.show {
+            right: 25px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           TABLET & MOBILE RESPONSIVENESS
+           ========================================= */
+        @media (max-width: 960px) {
+            .main-header {
+                flex-direction: column;
+                gap: 20px;
+                margin-bottom: 36px;
+            }
+
+            .logo-container {
+                order: -1;
+                margin-bottom: 5px;
+            }
+
+            .main-logo {
+                max-width: 220px;
+            }
+
+            .header-box {
+                width: 100%;
+                max-width: 440px;
+                background: rgba(18, 18, 18, 0.78);
+                border: 1px solid rgba(228, 190, 87, 0.3);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                padding: 14px 18px;
+                border-radius: 14px;
+            }
+
+            .left-box,
+            .right-box {
+                justify-content: flex-start;
+            }
+
+            .right-box .icon-circle {
+                order: -1;
+            }
+
+            .text-right {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                font-size: 100%;
+            }
+
+            .hero-wrapper {
+                padding: 16px;
+            }
+
+            .top-navigation {
+                flex-direction: column;
+                gap: 14px;
+                align-items: center;
+                margin-top: 8px;
+                margin-bottom: 24px;
+            }
+
+            .navbar {
+                justify-content: center;
+                gap: 12px 16px;
+            }
+
+            .navbar a {
+                font-size: 0.92rem;
+            }
+
+            .back-btn {
+                padding: 7px 14px;
+                font-size: 0.85rem;
+            }
+
+            .main-logo {
+                max-width: 185px;
+            }
+
+            .icon-circle {
+                width: 46px;
+                height: 46px;
+                font-size: 1.1rem;
+            }
+
+            .box-text {
+                margin: 0 12px;
+            }
+
+            .box-text h3 {
+                font-size: 0.98rem;
+            }
+
+            .box-text p {
+                font-size: 0.92rem;
+            }
+
+            .section-title {
+                font-size: 1.65rem;
+                margin-bottom: 22px;
+            }
+
+            .staff-container-wrap {
+                margin-bottom: 36px;
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+                max-width: 360px;
+            }
+
+            .staff-card {
+                padding: 22px 18px;
+                border-radius: 14px;
+            }
+
+            .staff-img-container {
+                height: 155px;
+                margin-bottom: 16px;
+            }
+
+            .staff-avatar {
+                max-height: 120px;
+            }
+
+            .staff-name {
+                font-size: 1.25rem;
+            }
+
+            .staff-btn {
+                padding: 12px;
+                font-size: 0.92rem;
+            }
+
+            .site-footer {
+                padding: 20px 16px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 14px;
+            }
+
+            .copy-popup {
+                left: 50%;
+                right: auto;
+                bottom: -100px;
+                transform: translateX(-50%);
+                width: calc(100% - 32px);
+                max-width: 360px;
+                justify-content: center;
+                font-size: 0.92rem;
+                padding: 13px 16px;
+                transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .copy-popup.show {
+                right: auto;
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted playsinline class="video-background">
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
+
+    <div class="hero-wrapper">
+        
+        <div class="top-navigation">
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="rules.html">Rules</a>
+                <a href="staff.html" class="active">Staff</a>
+                <a href="yt-apps.html">Yt Applications</a>
+            </nav>
+            
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <header class="main-header">
+            <div class="header-box left-box" onclick="copyIP()">
+                <div class="icon-circle"><i class="fas fa-play"></i></div>
+                <div class="box-text">
+                    <h3>BANANASMPPAK.MCSH.GG</h3>
+                    <p id="ip-text">Copy IP</p>
+                </div>
+            </div>
+
+            <div class="logo-container">
+                <a href="index.html"><img src="logo.png" alt="Banana SMP Logo" class="main-logo"></a>
+            </div>
+
+            <div class="header-box right-box" onclick="window.open('https://discord.gg/KfQNBKbFnW', '_blank');">
+                <div class="box-text text-right">
+                    <h3>DISCORD SERVER</h3>
+                    <p>Join Now</p>
+                </div>
+                <div class="icon-circle"><i class="fab fa-discord"></i></div>
+            </div>
+        </header>
+
+        <h2 class="section-title">Staff Team</h2>
+
+        <div class="staff-container-wrap">
+            
+            <main class="staff-grid">
+                
+                <div class="staff-card">
+                    <div class="staff-img-container">
+                        <img src="skin.png" alt="Owner Skin Avatar" class="staff-avatar">
+                    </div>
+                    <h3 class="staff-name">CyberWarrior64</h3>
+                    <span class="staff-role">Owner</span>
+                    
+                    <div class="card-buttons-group">
+                        <button class="staff-btn" onclick="window.open('https://discord.gg/KfQNBKbFnW', '_blank');">Contact</button>
+                        <button class="staff-btn btn-secondary" onclick="location.href='apply.html'">Apply for Staff</button>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div>
+                <p class="footer-copyright">BananaSMP All Rights Reserved.</p>
+                <p class="footer-disclaimer">We are not affiliated with Mojang, Minecraft or Microsoft.</p>
+            </div>
+
+            <div class="footer-socials" aria-label="Social media links">
+                <a href="https://www.youtube.com/@cyberxwarriorx" target="_blank" rel="noopener noreferrer" class="social-btn social-youtube" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/cyber._.warrior64" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@cyber._.warrior64" target="_blank" rel="noopener noreferrer" class="social-btn social-tiktok" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://discord.gg/KfQNBKbFnW" target="_blank" rel="noopener noreferrer" class="social-btn social-discord" aria-label="Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="copy-toast" class="copy-popup">
+        <i class="fas fa-check-circle"></i> Server IP copied to clipboard!
+    </div>
+
+    <script>
+        function copyIP() {
+            const ip = "bananasmppak.mcsh.gg".toLowerCase();
+            const showSuccess = () => {
+                const ipText = document.getElementById("ip-text");
+                ipText.innerText = "Copied!";
+                ipText.style.color = "#a3e635"; 
+                
+                const popup = document.getElementById("copy-toast");
+                popup.classList.add("show");
+                
+                setTimeout(() => {
+                    popup.classList.remove("show");
+                    ipText.innerText = "Copy IP";
+                    ipText.style.color = "#e4be57";
+                }, 3000);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(ip).then(showSuccess).catch(() => fallbackCopy(ip, showSuccess));
+            } else {
+                fallbackCopy(ip, showSuccess);
+            }
+        }
+
+        function fallbackCopy(text, callback) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand("copy");
+                callback();
+            } catch (err) {
+                console.error("IP copy error: ", err);
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+
+</body>
+</html>
